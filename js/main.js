@@ -1,4 +1,41 @@
 document.addEventListener('DOMContentLoaded', () => {
+  const printBtn = document.getElementById("printCvBtn");
+  const printFitBtn = document.getElementById("printFitBtn");
+  const cvContainer = document.querySelector(".cv-container");
+
+  const clearPrintFit = () => {
+    document.body.classList.remove('print-fit');
+    const dynamicStyle = document.getElementById("printFitPageStyle");
+    if (dynamicStyle) dynamicStyle.remove();
+  };
+
+  if (printBtn) {
+    printBtn.addEventListener('click', () => {
+      clearPrintFit();
+      window.print();
+    });
+  }
+
+  if (printFitBtn) {
+    printFitBtn.addEventListener('click', () => {
+      clearPrintFit();
+      document.body.classList.add('print-fit');
+
+      if (cvContainer) {
+        const widthMm = Math.ceil((960 + 48) * 25.4 / 96);
+        const heightMm = Math.ceil((cvContainer.scrollHeight + 36) * 25.4 / 96);
+        const styleEl = document.createElement("style");
+        styleEl.id = "printFitPageStyle";
+        styleEl.textContent = `@media print { @page { size: ${widthMm}mm ${heightMm}mm; margin: 0; } }`;
+        document.head.appendChild(styleEl);
+      }
+
+      window.print();
+    });
+  }
+
+  window.addEventListener('afterprint', clearPrintFit);
+
   const modal = document.getElementById("detailModal");
   const imageContainer = document.getElementById("imageContainer");
   const captionText = document.getElementById("caption");
@@ -11,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const title = this.getAttribute('data-title');
       
       modal.style.display = "block";
-      captionText.innerHTML = title;
+      captionText.textContent = title;
       document.body.style.overflow = "hidden";
 
       imageContainer.innerHTML = "";
@@ -20,7 +57,6 @@ document.addEventListener('DOMContentLoaded', () => {
         img.src = src.trim();
         img.className = "modal-content";
         img.setAttribute("draggable", "false");
-        img.style.cssText = "width: 100%; border-radius: 2px; border: 2px solid rgba(255,255,255,0.1); background: #fff; object-fit: contain; pointer-events: none;";
         imageContainer.appendChild(img);
       });
     });
@@ -33,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   closeModal.addEventListener('click', closeFunc);
-  window.addEventListener('click', (e) => { if (e.target == modal) closeFunc(); });
+  window.addEventListener('click', (e) => { if (e.target === modal) closeFunc(); });
 
   // Keyboard support: ESC to close modal
   window.addEventListener('keydown', (e) => {
