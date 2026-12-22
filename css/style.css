@@ -721,12 +721,87 @@ li::marker {
   }
 
   .cv-body {
-    grid-template-columns: 1fr;
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
   }
 
-  .cv-sidebar {
+  /* Flatten wrappers on mobile so sections can follow logical reading order */
+  .cv-sidebar,
+  .cv-main {
+    display: contents;
+  }
+
+  .cv-body section {
+    margin-bottom: 0;
+  }
+
+  .section-personal {
+    order: 1;
+    background: #f8fbff;
+    border: 1px solid #dbeafe;
+    border-radius: 6px;
     padding: 14px 16px;
+  }
+
+  .section-intro {
+    order: 2;
+  }
+
+  .section-experience {
+    order: 3;
+  }
+
+  .section-skills {
+    order: 4;
+  }
+
+  .section-projects {
+    order: 5;
+  }
+
+  .section-certs {
+    order: 6;
+  }
+
+  .section-activities {
+    order: 7;
+  }
+
+  .info-value {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .indent-text {
+    text-align: left;
+    text-indent: 0;
+    line-height: 1.7;
+  }
+
+  .view-detail-btn {
+    margin-left: 0;
+    padding: 2px 0;
+  }
+
+  .modal-body {
+    margin: 56px auto 24px auto;
+    width: 94%;
+    min-height: auto;
+  }
+
+  .close-modal {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(10, 22, 40, 0.78);
+    border-radius: 50%;
+    font-size: 28px;
   }
 
   .item-header {
@@ -760,6 +835,28 @@ li::marker {
 
   .header-info h1 {
     font-size: 24px;
+  }
+
+  .header-position strong {
+    display: block;
+    margin-left: 0;
+    margin-top: 2px;
+  }
+
+  .section-personal {
+    padding: 12px 14px;
+  }
+
+  .item-role .view-detail-btn {
+    display: block;
+    width: fit-content;
+    margin-top: 3px;
+  }
+
+  .badge-parttime {
+    display: table;
+    margin-left: 0;
+    margin-top: 4px;
   }
 
   .skills-grid {
@@ -1326,9 +1423,11 @@ li::marker {
 
 @media screen and (max-width: 820px) {
   .print-actions {
-    top: 12px;
-    right: 12px;
-    gap: 6px;
+    position: static;
+    flex-direction: row;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    gap: 8px;
   }
 
   .print-btn {

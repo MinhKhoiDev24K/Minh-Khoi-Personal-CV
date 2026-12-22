@@ -79,9 +79,10 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Smooth reveal animation on scroll
+  const isMobile = window.matchMedia('(max-width: 820px)').matches;
   const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: isMobile ? 0.05 : 0.1,
+    rootMargin: isMobile ? '0px 0px -20px 0px' : '0px 0px -40px 0px'
   };
 
   const observer = new IntersectionObserver((entries) => {
@@ -94,11 +95,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, observerOptions);
 
-  // Apply fade-in to sections
+  // Apply fade-in to sections (no DOM-order stagger on mobile since CSS reorders sections)
   document.querySelectorAll('section').forEach((section, index) => {
+    const delay = isMobile ? 0 : index * 0.08;
     section.style.opacity = '0';
     section.style.transform = 'translateY(15px)';
-    section.style.transition = `opacity 0.5s ease ${index * 0.08}s, transform 0.5s ease ${index * 0.08}s`;
+    section.style.transition = `opacity 0.45s ease ${delay}s, transform 0.45s ease ${delay}s`;
     observer.observe(section);
   });
 });
